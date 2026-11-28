@@ -1,0 +1,26 @@
+{% extends 'events/base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="notice">
+    {% if user_settings.notify == 'on' %}
+    Уведомления включены. Напоминать:
+    {% for key, label in remind_choices.items %}{% if key == user_settings.remind %}{{ label }}{% endif %}{% endfor %}.
+    Канал:
+    {% for key, label in channel_choices.items %}{% if key == user_settings.channel %}{{ label }}{% endif %}{% endfor %}.
+    {% else %}
+    Уведомления выключены.
+    {% endif %}
+</section>
+
+<section class="events">
+    {% for event in events %}
+    <article class="card">
+        <img src="{% static event.image %}" alt="{{ event.title }}">
+        <h2>{{ event.title }}</h2>
+        <p class="meta">{{ event.date }} · {{ event.place }} · {{ event.category }}</p>
+        <p>{{ event.description }}</p>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

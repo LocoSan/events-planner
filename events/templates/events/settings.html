@@ -1,0 +1,35 @@
+{% extends 'events/base.html' %}
+
+{% block title %}Настройки уведомлений{% endblock %}
+
+{% block content %}
+<h2>Настройки уведомлений</h2>
+<form method="post" class="settings-form">
+    {% csrf_token %}
+
+    <label class="check">
+        <input type="checkbox" name="notify" value="on" {% if user_settings.notify == 'on' %}checked{% endif %}>
+        Включить уведомления
+    </label>
+
+    <label>
+        Когда напоминать:
+        <select name="remind">
+            {% for key, label in remind_choices.items %}
+            <option value="{{ key }}" {% if key == user_settings.remind %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>
+        Как уведомлять:
+        <select name="channel">
+            {% for key, label in channel_choices.items %}
+            <option value="{{ key }}" {% if key == user_settings.channel %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <button type="submit">Сохранить</button>
+</form>
+{% endblock %}
